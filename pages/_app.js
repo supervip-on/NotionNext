@@ -22,7 +22,9 @@ import dynamic from 'next/dynamic'
 const ClerkProvider = dynamic(() =>
   import('@clerk/nextjs').then(m => m.ClerkProvider)
 )
-import { Analytics } from '@vercel/analytics/next'
+// 使用 react 入口：本项目为 Pages Router，next 入口依赖 App Router 的 useParams/usePathname，
+// 在 Pages Router 下会导致 disableAutoTrack 且无手动 pageview，统计不上报。
+import { Analytics } from '@vercel/analytics/react'
 
 /**
  * App挂载DOM 入口文件
